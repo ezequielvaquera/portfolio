@@ -118,6 +118,14 @@ section{padding:44px 0}
 .cover-coral{background:#ffb59f}.cover-mustard{background:#ffd97a}
 .cover-violet{background:#cdb4ff}.cover-dark{background:#17131f;color:#f3f0ff}
 .cover-dark .sub{color:#c9c2e4}
+.account-cover{flex-direction:row;align-items:center;justify-content:flex-start;gap:22px}
+.account-cover img{
+  width:40%;max-width:196px;aspect-ratio:1;object-fit:cover;border-radius:50%;flex:none;
+  border:5px solid rgba(255,255,255,.9);box-shadow:0 14px 30px rgba(23,19,31,.28);
+}
+.account-cover img.square{border-radius:26px}
+.account-cover .big{display:block;font-size:clamp(2rem,4.4vw,3.2rem)}
+.account-cover .sub{display:block}
 .play{width:0;height:0;border-left:9px solid currentColor;border-top:6px solid transparent;border-bottom:6px solid transparent}
 
 /* Skills */
@@ -175,16 +183,16 @@ figure.reel{margin:0}
 .panel .note{font-size:.92rem;color:#a99fd0;margin-top:14px}
 /* Topbar + idioma */
 .topbar{
-  position:sticky;top:12px;z-index:40;display:flex;align-items:center;gap:14px;flex-wrap:wrap;
-  margin-top:14px;padding:10px 12px 10px 18px;border:1px solid var(--line);border-radius:999px;
-  background:color-mix(in srgb,var(--surface) 88%,transparent);backdrop-filter:blur(10px);box-shadow:var(--shadow);
+  position:sticky;top:10px;z-index:60;display:flex;align-items:center;gap:10px;flex-wrap:nowrap;
+  margin-top:14px;padding:8px 10px 8px 16px;border:1px solid var(--line);border-radius:999px;
+  background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(10px);box-shadow:var(--shadow);
 }
-.topbar nav{display:flex;gap:4px;flex-wrap:wrap;margin-right:auto}
+.topbar nav{display:flex;gap:2px;flex-wrap:nowrap;margin-right:auto;min-width:0}
 .topbar nav a{padding:8px 12px;border-radius:999px;text-decoration:none;font-weight:600;font-size:.94rem;color:var(--muted)}
 .topbar nav a:hover{color:var(--ink);background:var(--bg)}
-.lang{display:flex;border:2px solid var(--ink);border-radius:999px;overflow:hidden}
+.lang{display:flex;border:2px solid var(--ink);border-radius:999px;overflow:hidden;flex:none}
 .lang button{
-  min-width:52px;min-height:40px;padding:8px 14px;border:0;background:transparent;color:var(--ink);
+  min-width:50px;min-height:40px;padding:8px 13px;border:0;background:transparent;color:var(--ink);
   font:inherit;font-weight:800;cursor:pointer;letter-spacing:.04em;
 }
 .lang button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
@@ -218,6 +226,15 @@ section[id],header[id]{scroll-margin-top:92px}
 .job .where{color:var(--accent);font-weight:700;font-size:.93rem;margin:3px 0 8px}
 .cv .chips{display:flex;flex-wrap:wrap;gap:8px}
 .cv .chips span{font-size:.85rem;font-weight:600;padding:6px 12px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+.whatsapp-float{
+  position:fixed;right:18px;z-index:70;width:58px;height:58px;border-radius:50%;
+  bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  background:#25d366;color:#fff;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 12px 28px rgba(10,90,45,.4);text-decoration:none;
+  transition:transform .15s ease;
+}
+.whatsapp-float:hover{transform:translateY(-2px) scale(1.04)}
+.whatsapp-float svg{width:31px;height:31px;fill:currentColor;display:block}
 footer{padding:30px 0 44px;color:var(--muted);font-size:.93rem;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;border-top:1px solid var(--line)}
 
 @media (max-width:820px){
@@ -231,8 +248,12 @@ footer{padding:30px 0 44px;color:var(--muted);font-size:.93rem;display:flex;flex
   .reel-grid{grid-template-columns:1fr 1fr;gap:12px}
   .design-grid{grid-template-columns:1fr 1fr;gap:14px}
   .cv{grid-template-columns:1fr;padding:26px 22px;gap:8px}
-  .topbar{border-radius:24px;padding:10px 12px}
-  .topbar nav a{padding:7px 9px;font-size:.9rem}
+  .topbar{top:8px;padding:7px 8px 7px 10px;gap:6px}
+  .topbar nav a{padding:7px 6px;font-size:.86rem}
+  .lang button{min-width:42px;min-height:38px;padding:7px 9px}
+  .account-cover{gap:16px;padding:18px}
+  .account-cover img{width:38%;border-width:4px}
+  .account-cover .big{font-size:clamp(1.55rem,7.4vw,2.2rem)}
   .reel figcaption{padding:10px 12px 12px}
   .piece figcaption{padding:12px 14px 14px}
 }
@@ -295,47 +316,47 @@ footer{padding:30px 0 44px;color:var(--muted);font-size:.93rem;display:flex;flex
 
     <div class="reel-grid" id="reel-grid">
       <figure class="reel" data-cat="empresas">
-        <video controls preload="none" playsinline webkit-playsinline poster="assets/img-04.jpg" src="assets/img-05.mp4"></video>
+        <video webkit-playsinline controls preload="none" playsinline poster="assets/img-05.jpg" src="assets/img-06.bin"></video>
         <figcaption><b>ASMR facial</b><span>Belleza · 39 s</span></figcaption>
       </figure>
       <figure class="reel" data-cat="empresas">
-        <video controls preload="none" playsinline webkit-playsinline poster="assets/img-06.jpg" src="assets/img-07.mp4"></video>
+        <video webkit-playsinline controls preload="none" playsinline poster="assets/img-07.jpg" src="assets/img-08.bin"></video>
         <figcaption><b>Merlan, el local</b><span>Restaurante · 44 s</span></figcaption>
       </figure>
       <figure class="reel" data-cat="empresas">
-        <video controls preload="none" playsinline webkit-playsinline poster="assets/img-08.jpg" src="assets/img-09.mp4"></video>
+        <video webkit-playsinline controls preload="none" playsinline poster="assets/img-09.jpg" src="assets/img-10.bin"></video>
         <figcaption><b>Merlan, la terraza</b><span>Restaurante · 34 s</span></figcaption>
       </figure>
       <figure class="reel" data-cat="empresas">
-        <video controls preload="none" playsinline webkit-playsinline poster="assets/img-02.jpg" src="assets/img-10.mp4"></video>
+        <video webkit-playsinline controls preload="none" playsinline poster="assets/img-11.jpg" src="assets/img-12.bin"></video>
         <figcaption><b>Moda en movimiento</b><span>Marca de ropa · 26 s</span></figcaption>
       </figure>
       <figure class="reel" data-cat="empresas">
-        <video controls preload="none" playsinline webkit-playsinline poster="assets/img-11.jpg" src="assets/img-12.mp4"></video>
+        <video webkit-playsinline controls preload="none" playsinline poster="assets/img-13.jpg" src="assets/img-14.bin"></video>
         <figcaption><b>Lunch time</b><span>Comida · 30 s</span></figcaption>
       </figure>
       <figure class="reel" data-cat="empresas">
-        <video controls preload="none" playsinline webkit-playsinline poster="assets/img-13.jpg" src="assets/img-14.mp4"></video>
+        <video webkit-playsinline controls preload="none" playsinline poster="assets/img-15.jpg" src="assets/img-16.bin"></video>
         <figcaption><b>Tratamiento facial</b><span>Belleza · 15 s</span></figcaption>
       </figure>
       <figure class="reel" data-cat="empresas">
-        <video controls preload="none" playsinline webkit-playsinline poster="assets/img-15.jpg" src="assets/img-16.mp4"></video>
+        <video webkit-playsinline controls preload="none" playsinline poster="assets/img-17.jpg" src="assets/img-18.bin"></video>
         <figcaption><b>Gymrilla</b><span>Gimnasio · 34 s</span></figcaption>
       </figure>
       <figure class="reel" data-cat="matiz">
-        <video controls preload="none" playsinline webkit-playsinline poster="assets/img-01.jpg" src="assets/img-17.mp4"></video>
+        <video webkit-playsinline controls preload="none" playsinline poster="assets/img-19.jpg" src="assets/img-20.bin"></video>
         <figcaption><b>Tarta de cumpleaños</b><span>Matiz Bake · 32 s</span></figcaption>
       </figure>
       <figure class="reel" data-cat="matiz">
-        <video controls preload="none" playsinline webkit-playsinline poster="assets/img-18.jpg" src="assets/img-19.mp4"></video>
+        <video webkit-playsinline controls preload="none" playsinline poster="assets/img-21.jpg" src="assets/img-22.bin"></video>
         <figcaption><b>La batidora rosa</b><span>Matiz Bake · elaboración · 27 s</span></figcaption>
       </figure>
       <figure class="reel" data-cat="matiz">
-        <video controls preload="none" playsinline webkit-playsinline poster="assets/img-20.jpg" src="assets/img-21.mp4"></video>
+        <video webkit-playsinline controls preload="none" playsinline poster="assets/img-23.jpg" src="assets/img-24.bin"></video>
         <figcaption><b>«Hacemos todo tipo de tartas»</b><span>Matiz Bake · 20 s</span></figcaption>
       </figure>
       <figure class="reel" data-cat="matiz">
-        <video controls preload="none" playsinline webkit-playsinline poster="assets/img-22.jpg" src="assets/img-23.mp4"></video>
+        <video webkit-playsinline controls preload="none" playsinline poster="assets/img-25.jpg" src="assets/img-26.bin"></video>
         <figcaption><b>Mini tartas de chocolate</b><span>Matiz Bake · corte y elaboración · 65 s</span></figcaption>
       </figure>
     </div>
@@ -359,7 +380,7 @@ footer{padding:30px 0 44px;color:var(--muted);font-size:.93rem;display:flex;flex
 
       <article class="card" data-cat="producto">
         <div class="card-media">
-          <img src="assets/img-03.jpg" style="object-position:top" alt="Pieza de Expert Gold Madrid: compramos oro, relojes de alta gama, plata, joyas y diamantes">
+          <img src="assets/img-27.jpg" style="object-position:top" alt="Pieza de Expert Gold Madrid: compramos oro, relojes de alta gama, plata, joyas y diamantes">
           <span class="tag tag-mustard">Empresa · Oro y joyería</span>
         </div>
         <div class="card-body">
@@ -376,7 +397,7 @@ footer{padding:30px 0 44px;color:var(--muted);font-size:.93rem;display:flex;flex
 
       <article class="card" data-cat="humor">
         <div class="card-media">
-          <div class="cover cover-coral"><span class="big">¡MIAU!</span><span class="sub">Dos gatas, una serie</span></div>
+          <div class="cover cover-coral account-cover"><img src="assets/img-28.jpg" alt="Foto de la cuenta @gatasinfluencer: las dos gatas" loading="lazy"><div><span class="big">¡MIAU!</span><span class="sub">Dos gatas, una serie</span></div></div>
           <span class="tag tag-coral">Mascotas · Humor</span>
         </div>
         <div class="card-body">
@@ -392,7 +413,7 @@ footer{padding:30px 0 44px;color:var(--muted);font-size:.93rem;display:flex;flex
 
       <article class="card" data-cat="producto">
         <div class="card-media">
-          <img src="assets/img-22.jpg" alt="Fotograma de un reel de Matiz Bake: mini tartas de chocolate">
+          <img src="assets/img-29.jpg" alt="Fotograma de un reel de Matiz Bake: mini tartas de chocolate">
           <span class="tag tag-pink">Pastelería · Producto</span>
         </div>
         <div class="card-body">
@@ -409,7 +430,7 @@ footer{padding:30px 0 44px;color:var(--muted);font-size:.93rem;display:flex;flex
 
       <article class="card" data-cat="humor">
         <div class="card-media">
-          <div class="cover cover-mustard"><span class="big">TÚ + YO</span><span class="sub">Humor de pareja, sin guion forzado</span></div>
+          <div class="cover cover-mustard account-cover"><img src="assets/img-30.jpg" alt="Foto de la cuenta @ezeky_kate: la parejita" loading="lazy"><div><span class="big">TÚ + YO</span><span class="sub">Humor de pareja, sin guion forzado</span></div></div>
           <span class="tag tag-mustard">Pareja · Humor</span>
         </div>
         <div class="card-body">
@@ -425,7 +446,7 @@ footer{padding:30px 0 44px;color:var(--muted);font-size:.93rem;display:flex;flex
 
       <article class="card" data-cat="personal">
         <div class="card-media">
-          <div class="cover cover-violet"><span class="big">PROTO<br>BRONCO</span><span class="sub">Directo a cámara</span></div>
+          <div class="cover cover-violet account-cover"><img src="assets/img-31.jpg" alt="Foto de la cuenta @the_protobronco: Ezequiel a cámara" loading="lazy"><div><span class="big">PROTO<br>BRONCO</span><span class="sub">Directo a cámara</span></div></div>
           <span class="tag tag-violet">Personal</span>
         </div>
         <div class="card-body">
@@ -441,7 +462,7 @@ footer{padding:30px 0 44px;color:var(--muted);font-size:.93rem;display:flex;flex
 
       <article class="card" data-cat="foto">
         <div class="card-media">
-          <div class="cover cover-dark"><span class="big">MADRID</span><span class="sub">No lo entenderías</span></div>
+          <div class="cover cover-dark account-cover"><img src="assets/img-32.jpg" alt="Foto de la cuenta @madridnoloentenderias" loading="lazy"><div><span class="big">MADRID</span><span class="sub">No lo entenderías</span></div></div>
           <span class="tag tag-coral">Fotografía · Madrid</span>
         </div>
         <div class="card-body">
@@ -457,7 +478,7 @@ footer{padding:30px 0 44px;color:var(--muted);font-size:.93rem;display:flex;flex
 
       <article class="card" data-cat="humor">
         <div class="card-media">
-          <div class="cover cover-violet"><span class="big">TREND<br>STORIES</span><span class="sub">Historias que se ven enteras</span></div>
+          <div class="cover cover-violet account-cover"><img class="square" src="assets/img-33.jpg" alt="Logo de la cuenta @instatrendystories" loading="lazy"><div><span class="big">TREND<br>STORIES</span><span class="sub">Historias que se ven enteras</span></div></div>
           <span class="tag tag-violet">Tendencias · Historias</span>
         </div>
         <div class="card-body">
@@ -520,43 +541,43 @@ footer{padding:30px 0 44px;color:var(--muted);font-size:.93rem;display:flex;flex
     </div>
     <div class="design-grid">
       <figure class="piece">
-        <button type="button" data-full="assets/img-24.jpg" aria-label="Ver grande el cartel de Crumbl Cookies"><img src="assets/img-24.jpg" alt="Cartel de Crumbl Cookies con Forrest Gump en estilo low-poly y una galleta partida" loading="lazy"></button>
+        <button type="button" data-full="assets/img-34.jpg" aria-label="Ver grande el cartel de Crumbl Cookies"><img src="assets/img-35.jpg" alt="Cartel de Crumbl Cookies con Forrest Gump en estilo low-poly y una galleta partida" loading="lazy"></button>
         <figcaption><b>Crumbl Cookies × Forrest Gump</b><span>Cartel publicitario · concepto y composición</span></figcaption>
       </figure>
       <figure class="piece">
-        <button type="button" data-full="assets/img-25.jpg" aria-label="Ver grande el cartel del podcast de Julio Maldonado"><img src="assets/img-25.jpg" alt="Cartel del podcast de Julio Maldonado con un micrófono grande y el lema one person, one microphone to the world" loading="lazy"></button>
+        <button type="button" data-full="assets/img-36.jpg" aria-label="Ver grande el cartel del podcast de Julio Maldonado"><img src="assets/img-37.jpg" alt="Cartel del podcast de Julio Maldonado con un micrófono grande y el lema one person, one microphone to the world" loading="lazy"></button>
         <figcaption><b>Podcast Julio Maldonado</b><span>Cartel publicitario · serie gaming y streaming, 1 de 4</span></figcaption>
       </figure>
       <figure class="piece">
-        <button type="button" data-full="assets/img-26.jpg" aria-label="Ver grande el cartel de auriculares Logitech G"><img src="assets/img-26.jpg" alt="Cartel azul de Logitech G con unos auriculares gaming y el texto Do you have trouble listening to your friends" loading="lazy"></button>
+        <button type="button" data-full="assets/img-38.jpg" aria-label="Ver grande el cartel de auriculares Logitech G"><img src="assets/img-39.jpg" alt="Cartel azul de Logitech G con unos auriculares gaming y el texto Do you have trouble listening to your friends" loading="lazy"></button>
         <figcaption><b>Logitech G — «Try this!»</b><span>Cartel publicitario · serie gaming y streaming, 2 de 4</span></figcaption>
       </figure>
       <figure class="piece">
-        <button type="button" data-full="assets/img-27.jpg" aria-label="Ver grande el cartel Logitech G Game On"><img src="assets/img-27.jpg" alt="Cartel a color de Logitech G con un jugador con auriculares y el texto Game On en rosa y cian" loading="lazy"></button>
+        <button type="button" data-full="assets/img-40.jpg" aria-label="Ver grande el cartel Logitech G Game On"><img src="assets/img-41.jpg" alt="Cartel a color de Logitech G con un jugador con auriculares y el texto Game On en rosa y cian" loading="lazy"></button>
         <figcaption><b>Logitech G — «Game On»</b><span>Cartel publicitario · serie gaming y streaming, 3 de 4</span></figcaption>
       </figure>
       <figure class="piece">
-        <button type="button" data-full="assets/img-28.jpg" aria-label="Ver grande el cartel Stream Fest"><img src="assets/img-28.jpg" alt="Cartel Stream Fest en rosa neón sobre luces verdes, con un mando de consola y el logo de Logitech G" loading="lazy"></button>
+        <button type="button" data-full="assets/img-42.jpg" aria-label="Ver grande el cartel Stream Fest"><img src="assets/img-43.jpg" alt="Cartel Stream Fest en rosa neón sobre luces verdes, con un mando de consola y el logo de Logitech G" loading="lazy"></button>
         <figcaption><b>Stream Fest</b><span>Cartel de evento · serie gaming y streaming, 4 de 4</span></figcaption>
       </figure>
       <figure class="piece">
-        <button type="button" data-full="assets/img-29.jpg" aria-label="Ver grande la pieza de Compro Oro Pradillo"><img src="assets/img-29.jpg" alt="Pieza de Compro Oro Pradillo con el gancho Sexo Gratis en letras grandes" loading="lazy"></button>
+        <button type="button" data-full="assets/img-44.jpg" aria-label="Ver grande la pieza de Compro Oro Pradillo"><img src="assets/img-45.jpg" alt="Pieza de Compro Oro Pradillo con el gancho Sexo Gratis en letras grandes" loading="lazy"></button>
         <figcaption><b>Compro Oro Pradillo — «Sexo Gratis»</b><span>Pieza para redes · gancho que se lee dos veces: tasación gratis</span></figcaption>
       </figure>
       <figure class="piece">
-        <button type="button" data-full="assets/img-03.jpg" aria-label="Ver grande la historia de Expert Gold"><img src="assets/img-03.jpg" alt="Historia de Expert Gold Madrid: compramos oro, vendemos joyas y hacemos empeños" loading="lazy"></button>
+        <button type="button" data-full="assets/img-46.jpg" aria-label="Ver grande la historia de Expert Gold"><img src="assets/img-47.jpg" alt="Historia de Expert Gold Madrid: compramos oro, vendemos joyas y hacemos empeños" loading="lazy"></button>
         <figcaption><b>Expert Gold Madrid</b><span>Historia de Instagram · compraventa de oro</span></figcaption>
       </figure>
       <figure class="piece contain">
-        <button type="button" data-full="assets/img-30.jpg" aria-label="Ver grande el logo de Matiz Bake"><img src="assets/img-30.jpg" alt="Logo rosa de Matiz Bake con una porción de tarta y el lema Horneando con amor" loading="lazy"></button>
+        <button type="button" data-full="assets/img-48.jpg" aria-label="Ver grande el logo de Matiz Bake"><img src="assets/img-49.jpg" alt="Logo rosa de Matiz Bake con una porción de tarta y el lema Horneando con amor" loading="lazy"></button>
         <figcaption><b>Logo Matiz Bake</b><span>Identidad visual · «Horneando con amor»</span></figcaption>
       </figure>
       <figure class="piece contain">
-        <button type="button" data-full="assets/img-31.jpg" aria-label="Ver grande el logo Matiz postres artesanales"><img src="assets/img-31.jpg" alt="Logo circular de Matiz postres artesanales con tartas dibujadas" loading="lazy"></button>
+        <button type="button" data-full="assets/img-50.jpg" aria-label="Ver grande el logo Matiz postres artesanales"><img src="assets/img-51.jpg" alt="Logo circular de Matiz postres artesanales con tartas dibujadas" loading="lazy"></button>
         <figcaption><b>Logo Matiz · Postres artesanales</b><span>Identidad visual · versión con dibujo</span></figcaption>
       </figure>
       <figure class="piece">
-        <button type="button" data-full="assets/img-32.jpg" aria-label="Ver grande la infografía de storytelling"><img src="assets/img-32.jpg" alt="Infografía vertical Las 4 claves del storytelling: mensaje, conflicto, personajes y trama" loading="lazy"></button>
+        <button type="button" data-full="assets/img-52.jpg" aria-label="Ver grande la infografía de storytelling"><img src="assets/img-53.jpg" alt="Infografía vertical Las 4 claves del storytelling: mensaje, conflicto, personajes y trama" loading="lazy"></button>
         <figcaption><b>Las 4 claves del storytelling</b><span>Infografía de marketing · mensaje, conflicto, personajes, trama</span></figcaption>
       </figure>
     </div>
@@ -666,6 +687,10 @@ footer{padding:30px 0 44px;color:var(--muted);font-size:.93rem;display:flex;flex
   </footer>
 
 </main>
+
+<a class="whatsapp-float" href="https://wa.me/34664251540" target="_blank" rel="noopener" aria-label="Escríbeme por WhatsApp" title="WhatsApp">
+  <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C9.4 3 4 8.3 4 14.9c0 2.6.8 5 2.3 7.1L4 29l7.2-2.2c1.5.8 3.1 1.2 4.8 1.2 6.6 0 12-5.3 12-11.9S22.6 3 16 3zm0 21.8c-1.5 0-3-.4-4.3-1.2l-.3-.2-3.2 1 1-3.1-.2-.3a9.7 9.7 0 0 1-1.6-5.1C7.4 10.6 11.3 6.7 16 6.7s8.6 3.9 8.6 8.6-3.9 9.5-8.6 9.5zm4.7-6.4c-.3-.1-1.5-.8-1.8-.8-.2-.1-.4-.1-.6.1-.2.3-.7.8-.8 1-.2.2-.3.2-.6.1-.3-.2-1.1-.4-2-1.3-.8-.7-1.3-1.5-1.4-1.8-.2-.3 0-.4.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1.1 2.7c.1.2 1.9 2.9 4.6 4 .6.3 1.1.4 1.5.6.6.2 1.2.2 1.6.1.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.6-.3z"/></svg>
+</a>
 <script>
 (function(){
   function wireFilter(btnSel, itemSel, attr){
@@ -919,7 +944,13 @@ footer{padding:30px 0 44px;color:var(--muted);font-size:.93rem;display:flex;flex
   "Pieza de diseño ampliada": "Enlarged design piece",
   "Cerrar": "Close",
   "Ezequiel Vaquera — vídeo corto y edición": "Ezequiel Vaquera — short-form video & editing",
-  "Reels · Diseño · Oro · Gatas · Tartas · Parejita · Madrid · Trendstories": "Reels · Design · Gold · Cats · Cakes · Couple · Madrid · Trendstories"
+  "Reels · Diseño · Oro · Gatas · Tartas · Parejita · Madrid · Trendstories": "Reels · Design · Gold · Cats · Cakes · Couple · Madrid · Trendstories",
+  "Foto de la cuenta @gatasinfluencer: las dos gatas": "Photo from the @gatasinfluencer account: the two cats",
+  "Foto de la cuenta @ezeky_kate: la parejita": "Photo from the @ezeky_kate account: the couple",
+  "Foto de la cuenta @the_protobronco: Ezequiel a cámara": "Photo from the @the_protobronco account: Ezequiel to camera",
+  "Foto de la cuenta @madridnoloentenderias": "Photo from the @madridnoloentenderias account",
+  "Logo de la cuenta @instatrendystories": "Logo of the @instatrendystories account",
+  "Escríbeme por WhatsApp": "Message me on WhatsApp"
 };
   var textEntries = [];
   var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
