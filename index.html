@@ -173,6 +173,51 @@ figure.reel{margin:0}
 .panel p{color:#c9c2e4;margin:0}
 .panel .btn{border-color:#f3f0ff;color:#17131f;background:var(--lime);justify-self:start}
 .panel .note{font-size:.92rem;color:#a99fd0;margin-top:14px}
+/* Topbar + idioma */
+.topbar{
+  position:sticky;top:12px;z-index:40;display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+  margin-top:14px;padding:10px 12px 10px 18px;border:1px solid var(--line);border-radius:999px;
+  background:color-mix(in srgb,var(--surface) 88%,transparent);backdrop-filter:blur(10px);box-shadow:var(--shadow);
+}
+.topbar nav{display:flex;gap:4px;flex-wrap:wrap;margin-right:auto}
+.topbar nav a{padding:8px 12px;border-radius:999px;text-decoration:none;font-weight:600;font-size:.94rem;color:var(--muted)}
+.topbar nav a:hover{color:var(--ink);background:var(--bg)}
+.lang{display:flex;border:2px solid var(--ink);border-radius:999px;overflow:hidden}
+.lang button{
+  min-width:52px;min-height:40px;padding:8px 14px;border:0;background:transparent;color:var(--ink);
+  font:inherit;font-weight:800;cursor:pointer;letter-spacing:.04em;
+}
+.lang button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+section[id],header[id]{scroll-margin-top:92px}
+
+/* CV */
+.cv{
+  background:var(--surface);border:1px solid var(--line);border-radius:28px;box-shadow:var(--shadow);
+  padding:36px;display:grid;grid-template-columns:.85fr 1.15fr;gap:38px;
+}
+.cv h3{font-size:1.05rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:26px 0 12px}
+.cv h3:first-child{margin-top:0}
+.cv .cv-name{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:1.7rem;line-height:1.1}
+.cv .cv-role{font-weight:700;color:var(--muted);margin:6px 0 0}
+.cv p{margin:0 0 10px;color:var(--muted)}
+.cv p b,.cv li b{color:var(--ink)}
+.cv ul{margin:0;padding-left:18px;color:var(--muted)}
+.cv li{margin-bottom:6px}
+.cv .contact{list-style:none;padding:0}
+.cv .contact li{margin-bottom:8px;overflow-wrap:anywhere}
+.cv .contact a{color:var(--accent);font-weight:700;text-decoration:none}
+.cv .contact a:hover{text-decoration:underline}
+.cv .avail{
+  background:var(--lime);color:#17131f;border-radius:16px;padding:14px 16px;font-weight:700;margin-top:18px;
+}
+.cv .avail p{color:#17131f;margin:0}
+.job{padding:16px 0;border-bottom:1px solid var(--line)}
+.job:first-of-type{padding-top:2px}
+.job:last-child{border-bottom:0;padding-bottom:0}
+.job h4{font-family:"Bricolage Grotesque",sans-serif;font-size:1.16rem;margin:0}
+.job .where{color:var(--accent);font-weight:700;font-size:.93rem;margin:3px 0 8px}
+.cv .chips{display:flex;flex-wrap:wrap;gap:8px}
+.cv .chips span{font-size:.85rem;font-weight:600;padding:6px 12px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
 footer{padding:30px 0 44px;color:var(--muted);font-size:.93rem;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;border-top:1px solid var(--line)}
 
 @media (max-width:820px){
@@ -185,6 +230,9 @@ footer{padding:30px 0 44px;color:var(--muted);font-size:.93rem;display:flex;flex
   section{padding:34px 0}
   .reel-grid{grid-template-columns:1fr 1fr;gap:12px}
   .design-grid{grid-template-columns:1fr 1fr;gap:14px}
+  .cv{grid-template-columns:1fr;padding:26px 22px;gap:8px}
+  .topbar{border-radius:24px;padding:10px 12px}
+  .topbar nav a{padding:7px 9px;font-size:.9rem}
   .reel figcaption{padding:10px 12px 12px}
   .piece figcaption{padding:12px 14px 14px}
 }
@@ -192,6 +240,19 @@ footer{padding:30px 0 44px;color:var(--muted);font-size:.93rem;display:flex;flex
 </head>
 <body>
 <main class="wrap">
+
+  <div class="topbar">
+    <nav aria-label="Secciones">
+      <a href="#reels">Reels</a>
+      <a href="#cuentas">Cuentas</a>
+      <a href="#diseno">Diseño</a>
+      <a href="#cv">CV</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Idioma / Language">
+      <button type="button" data-lang="es" aria-pressed="true">ES</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
 
   <header class="hero">
     <div class="hero-grid">
@@ -202,6 +263,7 @@ footer{padding:30px 0 44px;color:var(--muted);font-size:.93rem;display:flex;flex
         <div class="cta-row">
           <a class="btn btn-primary" href="#reels">Ver los reels</a>
           <a class="btn btn-ghost" href="#diseno">Diseño y publicidad</a>
+          <a class="btn btn-ghost" href="#cv">Ver el CV</a>
         </div>
         <div class="hero-facts">
           <div><b>11</b> reels reproducibles aquí</div>
@@ -233,47 +295,47 @@ footer{padding:30px 0 44px;color:var(--muted);font-size:.93rem;display:flex;flex
 
     <div class="reel-grid" id="reel-grid">
       <figure class="reel" data-cat="empresas">
-        <video controls preload="none" playsinline poster="assets/img-04.jpg" src="assets/video-01.mp4"></video>
+        <video controls preload="none" playsinline poster="assets/img-04.jpg" src="assets/img-05.mp4"></video>
         <figcaption><b>ASMR facial</b><span>Belleza · 39 s</span></figcaption>
       </figure>
       <figure class="reel" data-cat="empresas">
-        <video controls preload="none" playsinline poster="assets/img-05.jpg" src="assets/video-02.mp4"></video>
+        <video controls preload="none" playsinline poster="assets/img-06.jpg" src="assets/img-07.mp4"></video>
         <figcaption><b>Merlan, el local</b><span>Restaurante · 44 s</span></figcaption>
       </figure>
       <figure class="reel" data-cat="empresas">
-        <video controls preload="none" playsinline poster="assets/img-06.jpg" src="assets/video-03.mp4"></video>
+        <video controls preload="none" playsinline poster="assets/img-08.jpg" src="assets/img-09.mp4"></video>
         <figcaption><b>Merlan, la terraza</b><span>Restaurante · 34 s</span></figcaption>
       </figure>
       <figure class="reel" data-cat="empresas">
-        <video controls preload="none" playsinline poster="assets/img-02.jpg" src="assets/video-04.mp4"></video>
+        <video controls preload="none" playsinline poster="assets/img-02.jpg" src="assets/img-10.mp4"></video>
         <figcaption><b>Moda en movimiento</b><span>Marca de ropa · 26 s</span></figcaption>
       </figure>
       <figure class="reel" data-cat="empresas">
-        <video controls preload="none" playsinline poster="assets/img-07.jpg" src="assets/video-05.mp4"></video>
+        <video controls preload="none" playsinline poster="assets/img-11.jpg" src="assets/img-12.mp4"></video>
         <figcaption><b>Lunch time</b><span>Comida · 30 s</span></figcaption>
       </figure>
       <figure class="reel" data-cat="empresas">
-        <video controls preload="none" playsinline poster="assets/img-08.jpg" src="assets/video-06.mp4"></video>
+        <video controls preload="none" playsinline poster="assets/img-13.jpg" src="assets/img-14.mp4"></video>
         <figcaption><b>Tratamiento facial</b><span>Belleza · 15 s</span></figcaption>
       </figure>
       <figure class="reel" data-cat="empresas">
-        <video controls preload="none" playsinline poster="assets/img-09.jpg" src="assets/video-07.mp4"></video>
+        <video controls preload="none" playsinline poster="assets/img-15.jpg" src="assets/img-16.mp4"></video>
         <figcaption><b>Gymrilla</b><span>Gimnasio · 34 s</span></figcaption>
       </figure>
       <figure class="reel" data-cat="matiz">
-        <video controls preload="none" playsinline poster="assets/img-01.jpg" src="assets/video-08.mp4"></video>
+        <video controls preload="none" playsinline poster="assets/img-01.jpg" src="assets/img-17.mp4"></video>
         <figcaption><b>Tarta de cumpleaños</b><span>Matiz Bake · 32 s</span></figcaption>
       </figure>
       <figure class="reel" data-cat="matiz">
-        <video controls preload="none" playsinline poster="assets/img-10.jpg" src="assets/video-09.mp4"></video>
+        <video controls preload="none" playsinline poster="assets/img-18.jpg" src="assets/img-19.mp4"></video>
         <figcaption><b>La batidora rosa</b><span>Matiz Bake · elaboración · 27 s</span></figcaption>
       </figure>
       <figure class="reel" data-cat="matiz">
-        <video controls preload="none" playsinline poster="assets/img-11.jpg" src="assets/video-10.mp4"></video>
+        <video controls preload="none" playsinline poster="assets/img-20.jpg" src="assets/img-21.mp4"></video>
         <figcaption><b>«Hacemos todo tipo de tartas»</b><span>Matiz Bake · 20 s</span></figcaption>
       </figure>
       <figure class="reel" data-cat="matiz">
-        <video controls preload="none" playsinline poster="assets/img-12.jpg" src="assets/video-11.mp4"></video>
+        <video controls preload="none" playsinline poster="assets/img-22.jpg" src="assets/img-23.mp4"></video>
         <figcaption><b>Mini tartas de chocolate</b><span>Matiz Bake · corte y elaboración · 65 s</span></figcaption>
       </figure>
     </div>
@@ -330,7 +392,7 @@ footer{padding:30px 0 44px;color:var(--muted);font-size:.93rem;display:flex;flex
 
       <article class="card" data-cat="producto">
         <div class="card-media">
-          <img src="assets/img-12.jpg" alt="Fotograma de un reel de Matiz Bake: mini tartas de chocolate">
+          <img src="assets/img-22.jpg" alt="Fotograma de un reel de Matiz Bake: mini tartas de chocolate">
           <span class="tag tag-pink">Pastelería · Producto</span>
         </div>
         <div class="card-body">
@@ -458,27 +520,27 @@ footer{padding:30px 0 44px;color:var(--muted);font-size:.93rem;display:flex;flex
     </div>
     <div class="design-grid">
       <figure class="piece">
-        <button type="button" data-full="assets/img-13.jpg" aria-label="Ver grande el cartel de Crumbl Cookies"><img src="assets/img-13.jpg" alt="Cartel de Crumbl Cookies con Forrest Gump en estilo low-poly y una galleta partida" loading="lazy"></button>
+        <button type="button" data-full="assets/img-24.jpg" aria-label="Ver grande el cartel de Crumbl Cookies"><img src="assets/img-24.jpg" alt="Cartel de Crumbl Cookies con Forrest Gump en estilo low-poly y una galleta partida" loading="lazy"></button>
         <figcaption><b>Crumbl Cookies × Forrest Gump</b><span>Cartel publicitario · concepto y composición</span></figcaption>
       </figure>
       <figure class="piece">
-        <button type="button" data-full="assets/img-14.jpg" aria-label="Ver grande el cartel del podcast de Julio Maldonado"><img src="assets/img-14.jpg" alt="Cartel del podcast de Julio Maldonado con un micrófono grande y el lema one person, one microphone to the world" loading="lazy"></button>
+        <button type="button" data-full="assets/img-25.jpg" aria-label="Ver grande el cartel del podcast de Julio Maldonado"><img src="assets/img-25.jpg" alt="Cartel del podcast de Julio Maldonado con un micrófono grande y el lema one person, one microphone to the world" loading="lazy"></button>
         <figcaption><b>Podcast Julio Maldonado</b><span>Cartel publicitario · serie gaming y streaming, 1 de 4</span></figcaption>
       </figure>
       <figure class="piece">
-        <button type="button" data-full="assets/img-15.jpg" aria-label="Ver grande el cartel de auriculares Logitech G"><img src="assets/img-15.jpg" alt="Cartel azul de Logitech G con unos auriculares gaming y el texto Do you have trouble listening to your friends" loading="lazy"></button>
+        <button type="button" data-full="assets/img-26.jpg" aria-label="Ver grande el cartel de auriculares Logitech G"><img src="assets/img-26.jpg" alt="Cartel azul de Logitech G con unos auriculares gaming y el texto Do you have trouble listening to your friends" loading="lazy"></button>
         <figcaption><b>Logitech G — «Try this!»</b><span>Cartel publicitario · serie gaming y streaming, 2 de 4</span></figcaption>
       </figure>
       <figure class="piece">
-        <button type="button" data-full="assets/img-16.jpg" aria-label="Ver grande el cartel Logitech G Game On"><img src="assets/img-16.jpg" alt="Cartel a color de Logitech G con un jugador con auriculares y el texto Game On en rosa y cian" loading="lazy"></button>
+        <button type="button" data-full="assets/img-27.jpg" aria-label="Ver grande el cartel Logitech G Game On"><img src="assets/img-27.jpg" alt="Cartel a color de Logitech G con un jugador con auriculares y el texto Game On en rosa y cian" loading="lazy"></button>
         <figcaption><b>Logitech G — «Game On»</b><span>Cartel publicitario · serie gaming y streaming, 3 de 4</span></figcaption>
       </figure>
       <figure class="piece">
-        <button type="button" data-full="assets/img-17.jpg" aria-label="Ver grande el cartel Stream Fest"><img src="assets/img-17.jpg" alt="Cartel Stream Fest en rosa neón sobre luces verdes, con un mando de consola y el logo de Logitech G" loading="lazy"></button>
+        <button type="button" data-full="assets/img-28.jpg" aria-label="Ver grande el cartel Stream Fest"><img src="assets/img-28.jpg" alt="Cartel Stream Fest en rosa neón sobre luces verdes, con un mando de consola y el logo de Logitech G" loading="lazy"></button>
         <figcaption><b>Stream Fest</b><span>Cartel de evento · serie gaming y streaming, 4 de 4</span></figcaption>
       </figure>
       <figure class="piece">
-        <button type="button" data-full="assets/img-18.jpg" aria-label="Ver grande la pieza de Compro Oro Pradillo"><img src="assets/img-18.jpg" alt="Pieza de Compro Oro Pradillo con el gancho Sexo Gratis en letras grandes" loading="lazy"></button>
+        <button type="button" data-full="assets/img-29.jpg" aria-label="Ver grande la pieza de Compro Oro Pradillo"><img src="assets/img-29.jpg" alt="Pieza de Compro Oro Pradillo con el gancho Sexo Gratis en letras grandes" loading="lazy"></button>
         <figcaption><b>Compro Oro Pradillo — «Sexo Gratis»</b><span>Pieza para redes · gancho que se lee dos veces: tasación gratis</span></figcaption>
       </figure>
       <figure class="piece">
@@ -486,17 +548,99 @@ footer{padding:30px 0 44px;color:var(--muted);font-size:.93rem;display:flex;flex
         <figcaption><b>Expert Gold Madrid</b><span>Historia de Instagram · compraventa de oro</span></figcaption>
       </figure>
       <figure class="piece contain">
-        <button type="button" data-full="assets/img-19.jpg" aria-label="Ver grande el logo de Matiz Bake"><img src="assets/img-19.jpg" alt="Logo rosa de Matiz Bake con una porción de tarta y el lema Horneando con amor" loading="lazy"></button>
+        <button type="button" data-full="assets/img-30.jpg" aria-label="Ver grande el logo de Matiz Bake"><img src="assets/img-30.jpg" alt="Logo rosa de Matiz Bake con una porción de tarta y el lema Horneando con amor" loading="lazy"></button>
         <figcaption><b>Logo Matiz Bake</b><span>Identidad visual · «Horneando con amor»</span></figcaption>
       </figure>
       <figure class="piece contain">
-        <button type="button" data-full="assets/img-20.jpg" aria-label="Ver grande el logo Matiz postres artesanales"><img src="assets/img-20.jpg" alt="Logo circular de Matiz postres artesanales con tartas dibujadas" loading="lazy"></button>
+        <button type="button" data-full="assets/img-31.jpg" aria-label="Ver grande el logo Matiz postres artesanales"><img src="assets/img-31.jpg" alt="Logo circular de Matiz postres artesanales con tartas dibujadas" loading="lazy"></button>
         <figcaption><b>Logo Matiz · Postres artesanales</b><span>Identidad visual · versión con dibujo</span></figcaption>
       </figure>
       <figure class="piece">
-        <button type="button" data-full="assets/img-21.jpg" aria-label="Ver grande la infografía de storytelling"><img src="assets/img-21.jpg" alt="Infografía vertical Las 4 claves del storytelling: mensaje, conflicto, personajes y trama" loading="lazy"></button>
+        <button type="button" data-full="assets/img-32.jpg" aria-label="Ver grande la infografía de storytelling"><img src="assets/img-32.jpg" alt="Infografía vertical Las 4 claves del storytelling: mensaje, conflicto, personajes y trama" loading="lazy"></button>
         <figcaption><b>Las 4 claves del storytelling</b><span>Infografía de marketing · mensaje, conflicto, personajes, trama</span></figcaption>
       </figure>
+    </div>
+  </section>
+
+
+  <section id="cv">
+    <div class="sec-head">
+      <h2>CV</h2>
+      <p>Mi trayectoria completa, con el portfolio enlazado dentro: front office hotelero en Madrid y creación de contenido para negocios y marcas propias. Disponible en español e inglés con el selector de arriba.</p>
+    </div>
+    <div class="cv">
+      <div>
+        <p class="cv-name">Ezequiel N. Vaquera Boriosi</p>
+        <p class="cv-role">Recepcionista · Night Auditor · Front Office · Creador de contenido</p>
+        <div class="avail"><p>Disponible para trabajo remoto en contenido y marketing digital, y para front office presencial en Madrid.</p></div>
+        <h3>Contacto</h3>
+        <ul class="contact">
+          <li>Madrid, España</li>
+          <li><a href="mailto:ezequiel.vaquera.boriosi@gmail.com">ezequiel.vaquera.boriosi@gmail.com</a></li>
+          <li><a href="https://www.linkedin.com/in/ezequiel-vaquera" target="_blank" rel="noopener">linkedin.com/in/ezequiel-vaquera</a></li>
+          <li><b>Portfolio:</b> <a href="https://ezequielvaquera.github.io/portfolio/" target="_blank" rel="noopener">ezequielvaquera.github.io/portfolio</a></li>
+        </ul>
+        <h3>Idiomas</h3>
+        <p><b>Español:</b> nativo</p>
+        <p><b>Inglés:</b> C1 (avanzado) — atención bilingüe a clientes internacionales</p>
+        <h3>Habilidades</h3>
+        <div class="chips">
+          <span>Oracle OPERA Cloud</span><span>SIHOT</span><span>OTAs y Channel Managers</span>
+          <span>Auditoría nocturna</span><span>Facturación y cierre de caja</span>
+          <span>Vídeo corto y edición</span><span>Diseño para redes</span><span>TikTok e Instagram</span>
+        </div>
+        <h3>Educación</h3>
+        <p><b>Associate Degree en Marketing Digital y Comunicación</b><br>Ensign College · 2022 – en curso (fin previsto 2027)</p>
+        <p><b>BYU Pathway</b><br>Brigham Young University-Idaho · 2019 – 2020</p>
+      </div>
+      <div>
+        <h3>Perfil</h3>
+        <p>Recepcionista y auditor nocturno en hoteles del centro de Madrid (Hyatt Centric Gran Vía, ITC Infantas, Soho Boutique), con manejo de Oracle OPERA Cloud, SIHOT, OTAs y Channel Managers: check-in/check-out, auditoría nocturna, facturación y resolución de incidencias con clientes internacionales. En paralelo creo contenido que crece: en Expert Gold Madrid conseguí más de 4.000 seguidores con mis vídeos, y llevo cuentas propias de humor, pastelería, mascotas, tendencias y fotografía, además de reels y diseño para negocios.</p>
+        <h3>Experiencia</h3>
+        <div class="job">
+          <h4>Auditor Nocturno (Night Auditor)</h4>
+          <p class="where">Soho Boutique Gran Vía · Septiembre 2026 – Diciembre 2026</p>
+          <ul>
+            <li>Gestión de 68 apartamentos turísticos: check-in/check-out y control de ocupación.</li>
+            <li>Reservas en OTAs, coordinación con limpieza y mantenimiento, y resolución de incidencias.</li>
+          </ul>
+        </div>
+        <div class="job">
+          <h4>Recepcionista (Front Desk Agent)</h4>
+          <p class="where">ITC Infantas · Agosto 2026 – Septiembre 2026</p>
+          <ul>
+            <li>Recepción nocturna de 40 habitaciones y control de tipologías.</li>
+            <li>Check-in/check-out, resolución de incidencias y manejo de PMS Opera, OTAs y Channel Managers.</li>
+          </ul>
+        </div>
+        <div class="job">
+          <h4>Recepcionista de Noche (Night Host)</h4>
+          <p class="where">Hyatt Centric Gran Vía · Junio 2026 – Agosto 2026</p>
+          <ul>
+            <li>Recepción nocturna de 159 habitaciones y control de tipologías.</li>
+            <li>Auditoría nocturna, cierre de ventanas y control de créditos.</li>
+          </ul>
+        </div>
+        <div class="job">
+          <h4>Auditor Nocturno (Night Auditor)</h4>
+          <p class="where">Soho Boutique Hoy No Me Puedo Levantar · Enero 2025 – Junio 2026</p>
+          <ul>
+            <li>Gestión de recepción de 66 unidades: 16 suites y 50 apartamentos de gran capacidad (hasta 7 personas).</li>
+            <li>Operativa compleja: check-in/check-out, reservas y grupos grandes.</li>
+          </ul>
+        </div>
+        <div class="job">
+          <h4>Creador de contenido y diseñador</h4>
+          <p class="where">Expert Gold Madrid, Matiz Bake y cuentas propias · trabajo remoto</p>
+          <ul>
+            <li>Cuenta de negocio de oro y joyería llevada a más de 4.000 seguidores y casi 35.000 me gusta con mi contenido.</li>
+            <li>Reels para negocios de belleza, restaurante, moda y gimnasio, y pastelería; carteles, piezas para redes y logos.</li>
+            <li>Siete cuentas y temáticas propias en TikTok e Instagram, cada una con su tono. Todo el trabajo se puede ver en el portfolio enlazado en Contacto.</li>
+          </ul>
+        </div>
+        <h3>Competencias</h3>
+        <p>Resolución de conflictos · Organización · Proactividad · Trabajo en equipo bajo presión · Negociación · Don de gentes</p>
+      </div>
     </div>
   </section>
 
@@ -572,6 +716,263 @@ footer{padding:30px 0 44px;color:var(--muted);font-size:.93rem;display:flex;flex
   document.getElementById('lightbox-close').addEventListener('click', closeBox);
   box.addEventListener('click', function(e){ if(e.target === box) closeBox(); });
   document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeBox(); });
+
+  /* Idioma ES/EN: traduce toda la página, CV incluido */
+  var EN = {
+  "Cuentas": "Accounts",
+  "Diseño": "Design",
+  "Secciones": "Sections",
+  "Ezequiel Vaquera · Vídeo corto": "Ezequiel Vaquera · Short-form video",
+  "Historias cortas,": "Short stories,",
+  "impacto grande": "big impact",
+  "Grabo, edito y diseño contenido para negocios y marcas propias:": "I shoot, edit and design content for businesses and my own brands:",
+  "oro y joyería, pastelería, belleza, restaurante, moda, gimnasio, mascotas, humor, historias en tendencia y fotografía de Madrid": "gold and jewellery, baking, beauty, restaurants, fashion, gyms, pets, comedy, trending stories and Madrid photography",
+  ". En Expert Gold Madrid conseguí": ". At Expert Gold Madrid I gained",
+  "más de 4.000 seguidores": "more than 4,000 followers",
+  "con mis vídeos. Todo lo que ves aquí es trabajo mío: grabado, editado y diseñado por mí, y se puede ver sin salir de la página.": "with my videos. Everything you see here is my own work — shot, edited and designed by me — and you can watch it without leaving this page.",
+  "Ver los reels": "Watch the reels",
+  "Diseño y publicidad": "Design & advertising",
+  "Ver el CV": "View my CV",
+  "reels reproducibles aquí": "reels playable right here",
+  "cuentas y temáticas": "accounts and themes",
+  "piezas de diseño": "design pieces",
+  "+4.000": "+4,000",
+  "seguidores conseguidos en Expert Gold": "followers gained at Expert Gold",
+  "Los reels, aquí dentro": "The reels, right here",
+  "Once piezas reproducibles sin salir de esta página: trabajo para negocios —belleza, restaurante, moda, gimnasio— y la pastelería de Matiz Bake. Dale al play.": "Eleven pieces you can play without leaving this page: work for businesses — beauty, restaurant, fashion, gym — and Matiz Bake's baking. Press play.",
+  "Filtrar reels": "Filter reels",
+  "Todos": "All",
+  "Empresas y negocios": "Businesses & brands",
+  "ASMR facial": "Facial ASMR",
+  "Belleza · 39 s": "Beauty · 39 s",
+  "Merlan, el local": "Merlan, the venue",
+  "Restaurante · 44 s": "Restaurant · 44 s",
+  "Merlan, la terraza": "Merlan, the terrace",
+  "Restaurante · 34 s": "Restaurant · 34 s",
+  "Moda en movimiento": "Fashion in motion",
+  "Marca de ropa · 26 s": "Clothing brand · 26 s",
+  "Comida · 30 s": "Food · 30 s",
+  "Tratamiento facial": "Facial treatment",
+  "Belleza · 15 s": "Beauty · 15 s",
+  "Gimnasio · 34 s": "Gym · 34 s",
+  "Tarta de cumpleaños": "Birthday cake",
+  "Matiz Bake · 32 s": "Matiz Bake · 32 s",
+  "La batidora rosa": "The pink mixer",
+  "Matiz Bake · elaboración · 27 s": "Matiz Bake · making-of · 27 s",
+  "«Hacemos todo tipo de tartas»": "“We make every kind of cake”",
+  "Matiz Bake · 20 s": "Matiz Bake · 20 s",
+  "Mini tartas de chocolate": "Mini chocolate cakes",
+  "Matiz Bake · corte y elaboración · 65 s": "Matiz Bake · slicing & making · 65 s",
+  "Las cuentas, una a una": "The accounts, one by one",
+  "Siete mundos, un mismo ojo: vídeos cortos, directos y pensados para que te quedes hasta el final, fotografía de Madrid — y, en el caso de Expert Gold, una cuenta de negocio que hice crecer.": "Seven worlds, one eye: short, direct videos made to keep you watching to the end, Madrid photography — and, in Expert Gold's case, a business account I grew myself.",
+  "Filtrar cuentas por temática": "Filter accounts by theme",
+  "Todas": "All",
+  "Empresas y producto": "Business & product",
+  "Fotografía": "Photography",
+  "Pieza de Expert Gold Madrid: compramos oro, relojes de alta gama, plata, joyas y diamantes": "Expert Gold Madrid piece: we buy gold, luxury watches, silver, jewellery and diamonds",
+  "Empresa · Oro y joyería": "Business · Gold & jewellery",
+  "@expertgoldmadrid · TikTok e Instagram · +4.000 seguidores": "@expertgoldmadrid · TikTok & Instagram · +4,000 followers",
+  "Cuenta de negocio de compraventa de oro, relojes de lujo y diamantes. Los seguidores los conseguí yo con el contenido —más de 4.000 y casi 35.000 me gusta—, y eso que después han borrado muchísimos vídeos: hoy solo quedan 6 publicados.": "Business account for buying and selling gold, luxury watches and diamonds. I gained the followers myself through the content — more than 4,000 followers and almost 35,000 likes — even though many videos have since been deleted: only 6 remain published today.",
+  "Crecimiento de cuenta de negocio": "Business account growth",
+  "+4.000 seguidores": "+4,000 followers",
+  "Contenido que vende": "Content that sells",
+  "Ver en TikTok": "Watch on TikTok",
+  "Ver en Instagram": "View on Instagram",
+  "¡MIAU!": "MEOW!",
+  "Dos gatas, una serie": "Two cats, one series",
+  "Mascotas · Humor": "Pets · Comedy",
+  "Las Gatas Influencers": "The Influencer Cats",
+  "Dos gatas peleando, durmiendo, comiendo y, sobre todo, influenciando. Es la cuenta con más recorrido: una serie continua donde las protagonistas ya tienen personalidad propia y cada pieza funciona como un capítulo corto.": "Two cats fighting, sleeping, eating and, above all, influencing. It's my longest-running account: an ongoing series where the stars already have personalities of their own and every piece works as a short episode.",
+  "Personajes con continuidad": "Characters with continuity",
+  "Constancia de publicación": "Consistent posting",
+  "Humor sin guion forzado": "Comedy without a forced script",
+  "Fotograma de un reel de Matiz Bake: mini tartas de chocolate": "Still from a Matiz Bake reel: mini chocolate cakes",
+  "Pastelería · Producto": "Baking · Product",
+  "@matiz_bake · Instagram y TikTok": "@matiz_bake · Instagram & TikTok",
+  "Tartas y postres presentados para que apetezcan: el producto es el protagonista y el vídeo tiene que venderlo en pocos segundos. La misma pieza se adapta a Instagram y a TikTok según la plataforma.": "Cakes and desserts presented to make you crave them: the product is the star and the video has to sell it in a few seconds. Each piece is adapted for Instagram and TikTok depending on the platform.",
+  "Producto apetecible": "Appetising product",
+  "Adaptación a dos plataformas": "Adapted to two platforms",
+  "Presentación de marca": "Brand presentation",
+  "TÚ + YO": "YOU + ME",
+  "Humor de pareja, sin guion forzado": "Couple comedy, no forced script",
+  "Pareja · Humor": "Couple · Comedy",
+  "La Famosa Parejita": "The Famous Little Couple",
+  "Humor de la vida en pareja: situaciones cotidianas llevadas al vídeo corto con complicidad y timing cómico. Aquí el gancho no es el efecto, es la química entre los dos.": "Comedy from life as a couple: everyday situations turned into short videos with warmth and comic timing. Here the hook isn't an effect — it's the chemistry between the two of us.",
+  "Timing cómico": "Comic timing",
+  "Escenas cotidianas": "Everyday scenes",
+  "Química en cámara": "On-camera chemistry",
+  "Directo a cámara": "Straight to camera",
+  "Mi cuenta personal: desahogo con humor, sin personaje de por medio. Es donde pruebo ideas y formatos antes de llevarlos a las demás cuentas.": "My personal account: venting with humour, no character in between. It's where I test ideas and formats before taking them to the other accounts.",
+  "Voz propia": "My own voice",
+  "Prueba de formatos": "Format testing",
+  "Humor directo a cámara": "Straight-to-camera comedy",
+  "No lo entenderías": "You wouldn't understand",
+  "Fotografía · Madrid": "Photography · Madrid",
+  "Madrid, no lo entenderías": "Madrid, you wouldn't understand",
+  "@madridnoloentenderias · Instagram · cuenta nueva": "@madridnoloentenderias · Instagram · new account",
+  "Mi cuenta de fotos de Madrid, creada hace poco: la ciudad contada en imágenes, con el mismo ojo para el encuadre y el momento que aplico al vídeo. Un proyecto nuevo que está empezando a crecer.": "My Madrid photography account, created recently: the city told in images, with the same eye for framing and timing that I bring to video. A new project that's starting to grow.",
+  "Fotografía urbana": "Urban photography",
+  "Ojo para el encuadre": "Eye for framing",
+  "Proyecto nuevo en crecimiento": "New project, growing",
+  "Historias que se ven enteras": "Stories you watch to the end",
+  "Tendencias · Historias": "Trends · Stories",
+  "Historias instantáneas al ritmo de lo que está en tendencia: formatos que se consumen de un tirón, pensados para enganchar en los primeros segundos y que el espectador se quede hasta el final.": "Instant stories at the pace of what's trending: formats you consume in one go, made to hook you in the first seconds and keep you watching until the end.",
+  "Formatos en tendencia": "Trending formats",
+  "Gancho en segundos": "Hook in seconds",
+  "Lo que esto demuestra": "What this proves",
+  "No es una sola cuenta con suerte: es trabajo repetido en temáticas muy distintas, que es justo lo que pide una marca o un equipo de contenido.": "It's not one lucky account: it's repeated work across very different themes — exactly what a brand or a content team needs.",
+  "Series, no vídeos sueltos": "Series, not one-off videos",
+  "Personajes y formatos que se repiten y crecen: las gatas, la parejita. Sé construir algo que la gente reconoce y espera.": "Characters and formats that return and grow: the cats, the couple. I know how to build something people recognise and look forward to.",
+  "Producto que apetece": "Product you crave",
+  "En Matiz Bake el vídeo tiene que vender una tarta en segundos; en Expert Gold, que alguien confíe para vender su oro. Encuadre, ritmo y cierre pensados para eso.": "At Matiz Bake the video has to sell a cake in seconds; at Expert Gold, it has to earn enough trust for someone to sell their gold. Framing, pace and closing are all designed for that.",
+  "Edición con oficio": "Editing with craft",
+  "Montaje manual, corte a corte, aprendido editando mis propios vídeos. El estilo se reconoce de una cuenta a otra.": "Manual editing, cut by cut, learned by editing my own videos. The style is recognisable from one account to the next.",
+  "Humor con timing": "Comedy with timing",
+  "La gracia está en cuándo cortas. Mascotas, pareja o desahogo personal: el ritmo cómico es mi firma.": "The joke is in when you cut. Pets, couple or personal venting: comic rhythm is my signature.",
+  "Dos plataformas, un criterio": "Two platforms, one judgement",
+  "Publico en TikTok e Instagram adaptando cada pieza a cómo se consume en cada sitio, no copiando y pegando.": "I publish on TikTok and Instagram, adapting each piece to how it's consumed on each platform — not copy and paste.",
+  "Cuentas que crecen": "Accounts that grow",
+  "Expert Gold Madrid pasó a más de 4.000 seguidores con mi contenido, y sigo llevando varias cuentas a la vez, cada una con su tono. No es un fin de semana de inspiración: es constancia.": "Expert Gold Madrid grew past 4,000 followers with my content, and I still run several accounts at once, each with its own tone. It's not one inspired weekend: it's consistency.",
+  "No todo es vídeo: carteles, piezas para redes y logos. Conceptos con gancho, pensados para que el ojo se pare — la serie gaming y de streaming está completa, con sus cuatro carteles a color. Toca una pieza para verla grande.": "It's not all video: posters, social pieces and logos. Concepts with a hook, made to stop the eye — the gaming and streaming series is complete, with all four posters in colour. Tap a piece to see it large.",
+  "Ver grande el cartel de Crumbl Cookies": "View the Crumbl Cookies poster large",
+  "Cartel de Crumbl Cookies con Forrest Gump en estilo low-poly y una galleta partida": "Crumbl Cookies poster with Forrest Gump in low-poly style and a broken cookie",
+  "Cartel publicitario · concepto y composición": "Advertising poster · concept & composition",
+  "Ver grande el cartel del podcast de Julio Maldonado": "View the Julio Maldonado podcast poster large",
+  "Cartel del podcast de Julio Maldonado con un micrófono grande y el lema one person, one microphone to the world": "Julio Maldonado podcast poster with a large microphone and the motto one person, one microphone to the world",
+  "Cartel publicitario · serie gaming y streaming, 1 de 4": "Advertising poster · gaming & streaming series, 1 of 4",
+  "Ver grande el cartel de auriculares Logitech G": "View the Logitech G headset poster large",
+  "Cartel azul de Logitech G con unos auriculares gaming y el texto Do you have trouble listening to your friends": "Blue Logitech G poster with a gaming headset and the text Do you have trouble listening to your friends",
+  "Cartel publicitario · serie gaming y streaming, 2 de 4": "Advertising poster · gaming & streaming series, 2 of 4",
+  "Ver grande el cartel Logitech G Game On": "View the Logitech G Game On poster large",
+  "Cartel a color de Logitech G con un jugador con auriculares y el texto Game On en rosa y cian": "Colour Logitech G poster with a player wearing a headset and the text Game On in pink and cyan",
+  "Cartel publicitario · serie gaming y streaming, 3 de 4": "Advertising poster · gaming & streaming series, 3 of 4",
+  "Ver grande el cartel Stream Fest": "View the Stream Fest poster large",
+  "Cartel Stream Fest en rosa neón sobre luces verdes, con un mando de consola y el logo de Logitech G": "Stream Fest poster in neon pink over green lights, with a game controller and the Logitech G logo",
+  "Cartel de evento · serie gaming y streaming, 4 de 4": "Event poster · gaming & streaming series, 4 of 4",
+  "Ver grande la pieza de Compro Oro Pradillo": "View the Compro Oro Pradillo piece large",
+  "Pieza de Compro Oro Pradillo con el gancho Sexo Gratis en letras grandes": "Compro Oro Pradillo piece with the hook Sexo Gratis in large letters",
+  "Compro Oro Pradillo — «Sexo Gratis»": "Compro Oro Pradillo — “Sexo Gratis”",
+  "Pieza para redes · gancho que se lee dos veces: tasación gratis": "Social piece · a hook you read twice: free valuation",
+  "Ver grande la historia de Expert Gold": "View the Expert Gold story large",
+  "Historia de Expert Gold Madrid: compramos oro, vendemos joyas y hacemos empeños": "Expert Gold Madrid story: we buy gold, sell jewellery and offer pawn loans",
+  "Historia de Instagram · compraventa de oro": "Instagram story · gold buying & selling",
+  "Ver grande el logo de Matiz Bake": "View the Matiz Bake logo large",
+  "Logo rosa de Matiz Bake con una porción de tarta y el lema Horneando con amor": "Pink Matiz Bake logo with a slice of cake and the motto Baking with love",
+  "Identidad visual · «Horneando con amor»": "Visual identity · “Baking with love”",
+  "Ver grande el logo Matiz postres artesanales": "View the Matiz artisan desserts logo large",
+  "Logo circular de Matiz postres artesanales con tartas dibujadas": "Circular Matiz artisan desserts logo with drawn cakes",
+  "Logo Matiz · Postres artesanales": "Matiz logo · Artisan desserts",
+  "Identidad visual · versión con dibujo": "Visual identity · illustrated version",
+  "Ver grande la infografía de storytelling": "View the storytelling infographic large",
+  "Infografía vertical Las 4 claves del storytelling: mensaje, conflicto, personajes y trama": "Vertical infographic The 4 keys to storytelling: message, conflict, characters and plot",
+  "Las 4 claves del storytelling": "The 4 keys to storytelling",
+  "Infografía de marketing · mensaje, conflicto, personajes, trama": "Marketing infographic · message, conflict, characters, plot",
+  "Mi trayectoria completa, con el portfolio enlazado dentro: front office hotelero en Madrid y creación de contenido para negocios y marcas propias. Disponible en español e inglés con el selector de arriba.": "My full track record, with the portfolio linked inside it: hotel front office in Madrid and content creation for businesses and my own brands. Available in Spanish and English with the selector at the top.",
+  "Recepcionista · Night Auditor · Front Office · Creador de contenido": "Receptionist · Night Auditor · Front Office · Content creator",
+  "Disponible para trabajo remoto en contenido y marketing digital, y para front office presencial en Madrid.": "Available for remote work in content and digital marketing, and for on-site front office roles in Madrid.",
+  "Contacto": "Contact",
+  "Madrid, España": "Madrid, Spain",
+  "Idiomas": "Languages",
+  "Español:": "Spanish:",
+  "nativo": "native",
+  "Inglés:": "English:",
+  "C1 (avanzado) — atención bilingüe a clientes internacionales": "C1 (advanced) — bilingual service for international guests",
+  "Habilidades": "Skills",
+  "OTAs y Channel Managers": "OTAs & Channel Managers",
+  "Auditoría nocturna": "Night audit",
+  "Facturación y cierre de caja": "Billing & cash closing",
+  "Vídeo corto y edición": "Short-form video & editing",
+  "Diseño para redes": "Social media design",
+  "TikTok e Instagram": "TikTok & Instagram",
+  "Educación": "Education",
+  "Associate Degree en Marketing Digital y Comunicación": "Associate Degree in Digital Marketing & Communication",
+  "Ensign College · 2022 – en curso (fin previsto 2027)": "Ensign College · 2022 – in progress (expected 2027)",
+  "Perfil": "Profile",
+  "Recepcionista y auditor nocturno en hoteles del centro de Madrid (Hyatt Centric Gran Vía, ITC Infantas, Soho Boutique), con manejo de Oracle OPERA Cloud, SIHOT, OTAs y Channel Managers: check-in/check-out, auditoría nocturna, facturación y resolución de incidencias con clientes internacionales. En paralelo creo contenido que crece: en Expert Gold Madrid conseguí más de 4.000 seguidores con mis vídeos, y llevo cuentas propias de humor, pastelería, mascotas, tendencias y fotografía, además de reels y diseño para negocios.": "Receptionist and night auditor at hotels in central Madrid (Hyatt Centric Gran Vía, ITC Infantas, Soho Boutique), working with Oracle OPERA Cloud, SIHOT, OTAs and Channel Managers: check-in/check-out, night audit, billing and resolving issues for international guests. In parallel I create content that grows: at Expert Gold Madrid I gained more than 4,000 followers with my videos, and I run my own comedy, baking, pet, trends and photography accounts, plus reels and design for businesses.",
+  "Experiencia": "Experience",
+  "Auditor Nocturno (Night Auditor)": "Night Auditor",
+  "Soho Boutique Gran Vía · Septiembre 2026 – Diciembre 2026": "Soho Boutique Gran Vía · September 2026 – December 2026",
+  "Gestión de 68 apartamentos turísticos: check-in/check-out y control de ocupación.": "Managed 68 tourist apartments: check-in/check-out and occupancy control.",
+  "Reservas en OTAs, coordinación con limpieza y mantenimiento, y resolución de incidencias.": "OTA bookings, coordination with housekeeping and maintenance, and issue resolution.",
+  "Recepcionista (Front Desk Agent)": "Front Desk Agent",
+  "ITC Infantas · Agosto 2026 – Septiembre 2026": "ITC Infantas · August 2026 – September 2026",
+  "Recepción nocturna de 40 habitaciones y control de tipologías.": "Night reception for 40 rooms and room-type control.",
+  "Check-in/check-out, resolución de incidencias y manejo de PMS Opera, OTAs y Channel Managers.": "Check-in/check-out, issue resolution and working with Opera PMS, OTAs and Channel Managers.",
+  "Recepcionista de Noche (Night Host)": "Night Host",
+  "Hyatt Centric Gran Vía · Junio 2026 – Agosto 2026": "Hyatt Centric Gran Vía · June 2026 – August 2026",
+  "Recepción nocturna de 159 habitaciones y control de tipologías.": "Night reception for 159 rooms and room-type control.",
+  "Auditoría nocturna, cierre de ventanas y control de créditos.": "Night audit, window closing and credit control.",
+  "Soho Boutique Hoy No Me Puedo Levantar · Enero 2025 – Junio 2026": "Soho Boutique Hoy No Me Puedo Levantar · January 2025 – June 2026",
+  "Gestión de recepción de 66 unidades: 16 suites y 50 apartamentos de gran capacidad (hasta 7 personas).": "Front desk management of 66 units: 16 suites and 50 large-capacity apartments (up to 7 guests).",
+  "Operativa compleja: check-in/check-out, reservas y grupos grandes.": "Complex operations: check-in/check-out, bookings and large groups.",
+  "Creador de contenido y diseñador": "Content creator & designer",
+  "Expert Gold Madrid, Matiz Bake y cuentas propias · trabajo remoto": "Expert Gold Madrid, Matiz Bake and my own accounts · remote work",
+  "Cuenta de negocio de oro y joyería llevada a más de 4.000 seguidores y casi 35.000 me gusta con mi contenido.": "Gold and jewellery business account grown to more than 4,000 followers and almost 35,000 likes with my content.",
+  "Reels para negocios de belleza, restaurante, moda y gimnasio, y pastelería; carteles, piezas para redes y logos.": "Reels for beauty, restaurant, fashion and gym businesses, and baking; posters, social pieces and logos.",
+  "Siete cuentas y temáticas propias en TikTok e Instagram, cada una con su tono. Todo el trabajo se puede ver en el portfolio enlazado en Contacto.": "Seven accounts and themes of my own on TikTok and Instagram, each with its own tone. All the work can be seen in the portfolio linked under Contact.",
+  "Competencias": "Strengths",
+  "Resolución de conflictos · Organización · Proactividad · Trabajo en equipo bajo presión · Negociación · Don de gentes": "Conflict resolution · Organisation · Proactivity · Teamwork under pressure · Negotiation · People skills",
+  "Vídeo y diseño para empresas": "Video & design for businesses",
+  "Reels para negocios, piezas para redes y logos: lo que has visto arriba es trabajo real para clientes y marcas propias. Si tu negocio necesita contenido que se pare a mirar, hablamos.": "Reels for businesses, social pieces and logos: everything above is real work for clients and my own brands. If your business needs content that stops the scroll, let's talk.",
+  "Disponible para crear o editar vídeo corto y diseño para marcas, negocios locales y equipos de contenido.": "Available to create or edit short-form video and design for brands, local businesses and content teams.",
+  "Escríbeme por TikTok": "Message me on TikTok",
+  "Pieza de diseño ampliada": "Enlarged design piece",
+  "Cerrar": "Close",
+  "Ezequiel Vaquera — vídeo corto y edición": "Ezequiel Vaquera — short-form video & editing",
+  "Reels · Diseño · Oro · Gatas · Tartas · Parejita · Madrid · Trendstories": "Reels · Design · Gold · Cats · Cakes · Couple · Madrid · Trendstories"
+};
+  var textEntries = [];
+  var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+    acceptNode: function(n){
+      var tag = n.parentNode && n.parentNode.tagName;
+      if(tag === 'SCRIPT' || tag === 'STYLE') return NodeFilter.FILTER_REJECT;
+      return n.nodeValue.trim() ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+    }
+  });
+  while(walker.nextNode()){
+    var node = walker.currentNode;
+    textEntries.push({node: node, es: node.nodeValue, key: node.nodeValue.replace(/\s+/g,' ').trim()});
+  }
+  var attrEntries = [];
+  document.querySelectorAll('[alt],[aria-label]').forEach(function(el){
+    ['alt','aria-label'].forEach(function(attr){
+      var v = el.getAttribute(attr);
+      if(v && v.trim()) attrEntries.push({el: el, attr: attr, es: v, key: v.replace(/\s+/g,' ').trim()});
+    });
+  });
+  var metaDesc = document.querySelector('meta[name="description"]');
+  var titleEs = document.title, descEs = metaDesc ? metaDesc.getAttribute('content') : '';
+  function setLang(lang){
+    var en = (lang === 'en');
+    textEntries.forEach(function(e){
+      if(en && EN[e.key]){
+        var lead = (e.es.match(/^\s*/) || [''])[0];
+        var trail = (e.es.match(/\s*$/) || [''])[0];
+        e.node.nodeValue = lead + EN[e.key] + trail;
+      } else {
+        e.node.nodeValue = e.es;
+      }
+    });
+    attrEntries.forEach(function(e){
+      e.el.setAttribute(e.attr, (en && EN[e.key]) ? EN[e.key] : e.es);
+    });
+    document.documentElement.lang = en ? 'en' : 'es';
+    document.title = en ? 'Ezequiel Vaquera — Short-form video portfolio & CV' : titleEs;
+    if(metaDesc) metaDesc.setAttribute('content', en
+      ? 'Ezequiel Vaquera portfolio and CV: reels for businesses, advertising design and his own comedy, baking, gold and Madrid photography accounts. In Spanish and English.'
+      : descEs);
+    document.querySelectorAll('.lang button[data-lang]').forEach(function(b){
+      b.setAttribute('aria-pressed', b.getAttribute('data-lang') === lang ? 'true' : 'false');
+    });
+  }
+  document.querySelectorAll('.lang button[data-lang]').forEach(function(b){
+    b.addEventListener('click', function(){ setLang(b.getAttribute('data-lang')); });
+  });
+  var initialLang = 'es';
+  try {
+    if(new URLSearchParams(window.location.search).get('lang') === 'en') initialLang = 'en';
+  } catch(err) {}
+  if(initialLang === 'en') setLang('en');
 })();
 </script>
 </body>
