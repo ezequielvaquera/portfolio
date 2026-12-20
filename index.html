@@ -30,7 +30,7 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}.hero-video{display:none}}
 body{
   margin:0;background:var(--bg);color:var(--ink);
   font-family:"Public Sans",system-ui,sans-serif;line-height:1.55;
@@ -40,26 +40,35 @@ h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.02
 a{color:inherit}
 .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
 
-/* Hero */
-.hero{padding:52px 0 40px}
-.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}
-.eyebrow{font-weight:700;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
-.hero h1{font-size:clamp(2.6rem,6.2vw,4.6rem);font-weight:800;margin:14px 0 18px;line-height:1.14}
-.hero h1 .hl{background:var(--lime);color:#17131f;padding:0 .14em;border-radius:.12em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
-.lede{font-size:1.13rem;color:var(--muted);max-width:34rem;margin:0 0 26px}
-.lede strong{color:var(--ink)}
+.hero{
+  position:relative;isolation:isolate;overflow:hidden;margin-top:22px;
+  padding:64px 52px 48px;border-radius:34px;color:#ffffff;box-shadow:var(--shadow);
+  background:#17131f url("assets/hero-poster.jpg") center/cover no-repeat;
+}
+.hero-video{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;display:block}
+.hero::after{
+  content:"";position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(90deg,rgba(12,8,24,.90) 0%,rgba(12,8,24,.74) 48%,rgba(12,8,24,.30) 100%),
+             linear-gradient(0deg,rgba(12,8,24,.58),transparent 58%);
+}
+.hero-grid{display:grid;grid-template-columns:minmax(0,720px);gap:44px;align-items:center}
+.eyebrow{font-weight:700;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:var(--lime)}
+.hero h1{font-size:clamp(2.6rem,6.2vw,4.6rem);font-weight:800;margin:14px 0 18px;line-height:1.14;text-shadow:0 3px 24px rgba(0,0,0,.35)}
+.hero h1 .hl{background:var(--lime);color:#17131f;padding:0 .14em;border-radius:.12em;box-decoration-break:clone;-webkit-box-decoration-break:clone;text-shadow:none}
+.lede{font-size:1.13rem;color:#ece8f7;max-width:34rem;margin:0 0 26px}
+.lede strong{color:#ffffff}
 .cta-row{display:flex;flex-wrap:wrap;gap:12px}
 .btn{
   display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:12px 20px;
-  border-radius:999px;font-weight:700;text-decoration:none;border:2px solid var(--ink);
+  border-radius:999px;font-weight:700;text-decoration:none;border:2px solid #ffffff;
   transition:transform .15s ease,background .15s ease;
 }
 .btn:hover{transform:translateY(-2px)}
-.btn-primary{background:var(--ink);color:var(--bg)}
-.btn-ghost{background:transparent;color:var(--ink)}
-.hero-facts{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:30px;padding-top:20px;border-top:1px solid var(--line);font-size:.95rem;color:var(--muted)}
-.hero-facts b{color:var(--ink);font-family:"Bricolage Grotesque",sans-serif;font-size:1.25rem;display:block;line-height:1.1}
-.collage{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.btn-primary{background:var(--lime);color:#17131f;border-color:var(--lime)}
+.btn-ghost{background:rgba(18,14,28,.38);color:#ffffff;backdrop-filter:blur(6px)}
+.hero-facts{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:30px;padding-top:20px;border-top:1px solid rgba(255,255,255,.34);font-size:.95rem;color:#ddd6ef}
+.hero-facts b{color:#ffffff;font-family:"Bricolage Grotesque",sans-serif;font-size:1.25rem;display:block;line-height:1.1}
+.collage{display:none}
 .collage figure{margin:0;border-radius:22px;overflow:hidden;box-shadow:var(--shadow);aspect-ratio:4/5}
 .collage figure:nth-child(1){transform:rotate(-2deg)}
 .collage figure:nth-child(2){transform:rotate(2deg) translateY(16px)}
@@ -203,7 +212,7 @@ section[id],header[id]{scroll-margin-top:92px}
   background:var(--surface);border:1px solid var(--line);border-radius:28px;box-shadow:var(--shadow);
   padding:36px;display:grid;grid-template-columns:.85fr 1.15fr;gap:38px;
 }
-.cv h3{font-size:1.05rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:26px 0 12px}
+.cv h3{font-size:1.05rem;letter-spacing:.08em;text-transform:uppercase;color:var(--lime);margin:26px 0 12px}
 .cv h3:first-child{margin-top:0}
 .cv .cv-name{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:1.7rem;line-height:1.1}
 .cv .cv-role{font-weight:700;color:var(--muted);margin:6px 0 0}
@@ -238,7 +247,8 @@ section[id],header[id]{scroll-margin-top:92px}
 footer{padding:30px 0 44px;color:var(--muted);font-size:.93rem;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;border-top:1px solid var(--line)}
 
 @media (max-width:820px){
-  .hero{padding-top:34px}
+  .hero{margin-top:16px;padding:42px 22px 34px;border-radius:26px}
+  .hero::after{background:linear-gradient(0deg,rgba(12,8,24,.88) 0%,rgba(12,8,24,.68) 58%,rgba(12,8,24,.42) 100%)}
   .hero-grid{grid-template-columns:1fr;gap:34px}
   .grid{grid-template-columns:1fr}
   .skills{grid-template-columns:1fr}
@@ -276,6 +286,9 @@ footer{padding:30px 0 44px;color:var(--muted);font-size:.93rem;display:flex;flex
   </div>
 
   <header class="hero">
+<video class="hero-video" autoplay muted loop playsinline webkit-playsinline preload="auto" poster="assets/hero-poster.jpg" aria-hidden="true" tabindex="-1">
+  <source src="assets/hero-bg.mp4" type="video/mp4">
+</video>
     <div class="hero-grid">
       <div>
         <p class="eyebrow">Ezequiel Vaquera · Vídeo corto</p>
@@ -722,7 +735,17 @@ footer{padding:30px 0 44px;color:var(--muted);font-size:.93rem;display:flex;flex
     });
   });
 
-  var box = document.getElementById('lightbox');
+    var heroVideo = document.querySelector('.hero-video');
+  if(heroVideo){
+    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+      heroVideo.removeAttribute('autoplay');
+      heroVideo.pause();
+    }else{
+      var heroPlay = heroVideo.play();
+      if(heroPlay && heroPlay.catch) heroPlay.catch(function(){});
+    }
+  }
+var box = document.getElementById('lightbox');
   var img = null;
   document.querySelectorAll('.piece button[data-full]').forEach(function(btn){
     btn.addEventListener('click', function(){
