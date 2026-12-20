@@ -30,7 +30,7 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}.hero-video{display:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}.hero-video{display:none}.card-video{display:none}.card-media.has-video>img{opacity:1}.card-media.has-video .cover-coral{background:#ffb59f;color:#17131f}.card-media.has-video .cover-mustard{background:#ffd97a;color:#17131f}.card-media.has-video .cover-violet{background:#cdb4ff;color:#17131f}.card-media.has-video .cover-dark{background:#17131f;color:#f3f0ff}.card-media.has-video .cover .big,.card-media.has-video .cover .sub{text-shadow:none}}
 body{
   margin:0;background:var(--bg);color:var(--ink);
   font-family:"Public Sans",system-ui,sans-serif;line-height:1.55;
@@ -99,6 +99,11 @@ section{padding:44px 0}
 .card[hidden]{display:none}
 .card-media{position:relative;aspect-ratio:16/10;overflow:hidden}
 .card-media img{width:100%;height:100%;object-fit:cover;display:block}
+.card-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.card-media.has-video>img{opacity:0}
+.card-media.has-video .cover{background:linear-gradient(90deg,rgba(12,8,24,.58),rgba(12,8,24,.20) 62%,rgba(12,8,24,.34));color:#fff}
+.card-media.has-video .cover .sub{color:#f3f0ff}
+.card-media.has-video .cover .big,.card-media.has-video .cover .sub{text-shadow:0 2px 14px rgba(12,8,24,.65)}
 .tag{
   position:absolute;top:14px;left:14px;padding:6px 12px;border-radius:999px;
   font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#17131f;
@@ -392,8 +397,9 @@ footer{padding:30px 0 44px;color:var(--muted);font-size:.93rem;display:flex;flex
     <div class="grid" id="cards">
 
       <article class="card" data-cat="producto">
-        <div class="card-media">
-          <img src="assets/img-27.jpg" style="object-position:top" alt="Pieza de Expert Gold Madrid: compramos oro, relojes de alta gama, plata, joyas y diamantes">
+        <div class="card-media has-video">
+          <video class="card-video" muted loop playsinline webkit-playsinline preload="none" poster="assets/card-expert-gold.jpg" aria-hidden="true" tabindex="-1"><source src="assets/card-expert-gold.mp4" type="video/mp4"></video>
+            <img src="assets/img-27.jpg" style="object-position:top" alt="Pieza de Expert Gold Madrid: compramos oro, relojes de alta gama, plata, joyas y diamantes">
           <span class="tag tag-mustard">Empresa · Oro y joyería</span>
         </div>
         <div class="card-body">
@@ -409,8 +415,9 @@ footer{padding:30px 0 44px;color:var(--muted);font-size:.93rem;display:flex;flex
       </article>
 
       <article class="card" data-cat="humor">
-        <div class="card-media">
-          <div class="cover cover-coral account-cover"><img src="assets/img-28.jpg" alt="Foto de la cuenta @gatasinfluencer: las dos gatas" loading="lazy"><div><span class="big">¡MIAU!</span><span class="sub">Dos gatas, una serie</span></div></div>
+        <div class="card-media has-video">
+          <video class="card-video" muted loop playsinline webkit-playsinline preload="none" poster="assets/card-gatas.jpg" aria-hidden="true" tabindex="-1"><source src="assets/card-gatas.mp4" type="video/mp4"></video>
+            <div class="cover cover-coral account-cover"><img src="assets/img-28.jpg" alt="Foto de la cuenta @gatasinfluencer: las dos gatas" loading="lazy"><div><span class="big">¡MIAU!</span><span class="sub">Dos gatas, una serie</span></div></div>
           <span class="tag tag-coral">Mascotas · Humor</span>
         </div>
         <div class="card-body">
@@ -425,8 +432,9 @@ footer{padding:30px 0 44px;color:var(--muted);font-size:.93rem;display:flex;flex
       </article>
 
       <article class="card" data-cat="producto">
-        <div class="card-media">
-          <img src="assets/img-29.jpg" alt="Fotograma de un reel de Matiz Bake: mini tartas de chocolate">
+        <div class="card-media has-video">
+          <video class="card-video" muted loop playsinline webkit-playsinline preload="none" poster="assets/card-matiz.jpg" aria-hidden="true" tabindex="-1"><source src="assets/card-matiz.mp4" type="video/mp4"></video>
+            <img src="assets/img-29.jpg" alt="Fotograma de un reel de Matiz Bake: mini tartas de chocolate">
           <span class="tag tag-pink">Pastelería · Producto</span>
         </div>
         <div class="card-body">
@@ -442,8 +450,9 @@ footer{padding:30px 0 44px;color:var(--muted);font-size:.93rem;display:flex;flex
       </article>
 
       <article class="card" data-cat="humor">
-        <div class="card-media">
-          <div class="cover cover-mustard account-cover"><img src="assets/img-30.jpg" alt="Foto de la cuenta @ezeky_kate: la parejita" loading="lazy"><div><span class="big">TÚ + YO</span><span class="sub">Humor de pareja, sin guion forzado</span></div></div>
+        <div class="card-media has-video">
+          <video class="card-video" muted loop playsinline webkit-playsinline preload="none" poster="assets/card-parejita.jpg" aria-hidden="true" tabindex="-1"><source src="assets/card-parejita.mp4" type="video/mp4"></video>
+            <div class="cover cover-mustard account-cover"><img src="assets/img-30.jpg" alt="Foto de la cuenta @ezeky_kate: la parejita" loading="lazy"><div><span class="big">TÚ + YO</span><span class="sub">Humor de pareja, sin guion forzado</span></div></div>
           <span class="tag tag-mustard">Pareja · Humor</span>
         </div>
         <div class="card-body">
@@ -458,8 +467,9 @@ footer{padding:30px 0 44px;color:var(--muted);font-size:.93rem;display:flex;flex
       </article>
 
       <article class="card" data-cat="personal">
-        <div class="card-media">
-          <div class="cover cover-violet account-cover"><img src="assets/img-31.jpg" alt="Foto de la cuenta @the_protobronco: Ezequiel a cámara" loading="lazy"><div><span class="big">PROTO<br>BRONCO</span><span class="sub">Directo a cámara</span></div></div>
+        <div class="card-media has-video">
+          <video class="card-video" muted loop playsinline webkit-playsinline preload="none" poster="assets/card-protobronco.jpg" aria-hidden="true" tabindex="-1"><source src="assets/card-protobronco.mp4" type="video/mp4"></video>
+            <div class="cover cover-violet account-cover"><img src="assets/img-31.jpg" alt="Foto de la cuenta @the_protobronco: Ezequiel a cámara" loading="lazy"><div><span class="big">PROTO<br>BRONCO</span><span class="sub">Directo a cámara</span></div></div>
           <span class="tag tag-violet">Personal</span>
         </div>
         <div class="card-body">
@@ -474,8 +484,9 @@ footer{padding:30px 0 44px;color:var(--muted);font-size:.93rem;display:flex;flex
       </article>
 
       <article class="card" data-cat="foto">
-        <div class="card-media">
-          <div class="cover cover-dark account-cover"><img src="assets/img-32.jpg" alt="Foto de la cuenta @madridnoloentenderias" loading="lazy"><div><span class="big">MADRID</span><span class="sub">No lo entenderías</span></div></div>
+        <div class="card-media has-video">
+          <video class="card-video" muted loop playsinline webkit-playsinline preload="none" poster="assets/card-madrid.jpg" aria-hidden="true" tabindex="-1"><source src="assets/card-madrid.mp4" type="video/mp4"></video>
+            <div class="cover cover-dark account-cover"><img src="assets/img-32.jpg" alt="Foto de la cuenta @madridnoloentenderias" loading="lazy"><div><span class="big">MADRID</span><span class="sub">No lo entenderías</span></div></div>
           <span class="tag tag-coral">Fotografía · Madrid</span>
         </div>
         <div class="card-body">
@@ -490,8 +501,9 @@ footer{padding:30px 0 44px;color:var(--muted);font-size:.93rem;display:flex;flex
       </article>
 
       <article class="card" data-cat="humor">
-        <div class="card-media">
-          <div class="cover cover-violet account-cover"><img class="square" src="assets/img-33.jpg" alt="Logo de la cuenta @instatrendystories" loading="lazy"><div><span class="big">TREND<br>STORIES</span><span class="sub">Historias que se ven enteras</span></div></div>
+        <div class="card-media has-video">
+          <video class="card-video" muted loop playsinline webkit-playsinline preload="none" poster="assets/card-trendstories.jpg" aria-hidden="true" tabindex="-1"><source src="assets/card-trendstories.mp4" type="video/mp4"></video>
+            <div class="cover cover-violet account-cover"><img class="square" src="assets/img-33.jpg" alt="Logo de la cuenta @instatrendystories" loading="lazy"><div><span class="big">TREND<br>STORIES</span><span class="sub">Historias que se ven enteras</span></div></div>
           <span class="tag tag-violet">Tendencias · Historias</span>
         </div>
         <div class="card-body">
@@ -743,6 +755,24 @@ footer{padding:30px 0 44px;color:var(--muted);font-size:.93rem;display:flex;flex
     }else{
       var heroPlay = heroVideo.play();
       if(heroPlay && heroPlay.catch) heroPlay.catch(function(){});
+    }
+  }
+  var cardVideos = document.querySelectorAll('.card-video');
+  if(cardVideos.length && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    if('IntersectionObserver' in window){
+      var cardObserver = new IntersectionObserver(function(entries){
+        entries.forEach(function(entry){
+          var v = entry.target;
+          if(entry.isIntersecting){
+            var p = v.play(); if(p && p.catch) p.catch(function(){});
+          }else{
+            v.pause();
+          }
+        });
+      }, {threshold: 0.25});
+      cardVideos.forEach(function(v){ cardObserver.observe(v); });
+    }else{
+      cardVideos.forEach(function(v){ var p = v.play(); if(p && p.catch) p.catch(function(){}); });
     }
   }
 var box = document.getElementById('lightbox');
